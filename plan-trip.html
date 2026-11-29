@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Plan Your Trip – Prayagraj Tourism</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
+/* ===== ORIGINAL THEME (unchanged) ===== */
 :root{--or:#ea580c;--gold:#fbbf24;--bg:#0b0605;--card:#120a07;--bd:#3a1a0c;--tx:#f5ece6;--mu:#b9a79b;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Poppins,system-ui,sans-serif}
@@ -27,16 +29,67 @@ input,select{width:100%;background:#0b0605;color:var(--tx);border:1px solid var(
 .btn.g{background:transparent;border:1px solid var(--or);color:var(--or);margin-left:8px}
 .bar{height:6px;background:#2a140a;border-radius:9px;margin-bottom:14px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
 .hide{display:none}.mu{color:var(--mu);font-size:14px}
-.sum{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:15px}.sum b{color:var(--gold)}
 .warn{background:#3a1a0c;border-left:4px solid var(--gold);padding:10px 12px;border-radius:8px;margin-top:12px;font-size:14px}
 .stop{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--bd)}
-.stop .t{min-width:62px;color:var(--gold);font-weight:600;font-size:14px}
+.stop .t{min-width:70px;color:var(--gold);font-weight:600;font-size:14px}
 .c{flex:1;min-width:0}
 .stop h4{margin:0;font:700 17px "Playfair Display",Georgia,serif}
 .stop .m{font-size:12.5px;color:var(--or);margin:2px 0}.stop p{margin:2px 0 0;color:var(--mu);font-size:14px}
-.tag{display:inline-block;font-size:11px;border:1px solid var(--bd);border-radius:6px;padding:0 6px;margin-left:6px;color:var(--mu)}
-.ph{width:84px;height:84px;border-radius:12px;object-fit:cover;flex:none;background:#2a140a;display:flex;align-items:center;justify-content:center;font-size:30px}
+.tag{display:inline-block;font-size:11px;border:1px solid var(--bd);border-radius:6px;padding:0 6px;margin-left:6px;color:var(--mu);font-family:Poppins,sans-serif;font-weight:400;vertical-align:middle}
 footer{text-align:center;color:var(--mu);font-size:13px;padding:18px 14px 30px;background:#050302}
+
+/* ===== ADDITIONS FOR THE TRIP PLANNER (same colours, fonts, radii) ===== */
+.err{color:#fca5a5;font-size:14px;margin:12px 0 0}
+.opt{color:var(--mu);font-size:13px}
+.note{background:#1a0f0a;border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-top:12px;font-size:13.5px;color:var(--mu)}
+.note b{color:var(--gold);font-weight:600}
+.tabs{margin-top:14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.acts .btn{margin:0;padding:9px 18px;font-size:14px}
+.btn[disabled]{opacity:.6;cursor:wait}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--bd);border-top-color:var(--gold);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:2s}.bar i{transition:none}}
+.tl{position:relative;margin-top:8px}
+.tl::before{content:"";position:absolute;left:4px;top:18px;bottom:18px;width:2px;background:var(--bd)}
+.tl .stop{position:relative;padding-left:22px}
+.tl .stop::before{content:"";position:absolute;left:0;top:19px;width:10px;height:10px;border-radius:50%;background:var(--or);border:2px solid var(--gold)}
+.tl .stop.meal::before{background:var(--gold);border-color:var(--or)}
+.tl .stop.free::before{background:var(--card);border-color:var(--bd)}
+.hop{margin:0;padding:6px 0 6px 22px;font-size:12.5px;color:var(--mu);border-top:1px solid var(--bd)}
+.hop+.stop{border-top:0}
+.stop .t span{display:block;color:var(--mu);font-weight:400;font-size:12px}
+.pic{width:96px;height:96px;border-radius:12px;flex:none;background:linear-gradient(135deg,#2a140a,#3a1a0c) center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:30px;border:1px solid var(--bd)}
+.pic.ok span{display:none}
+.ed{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.ed input,.ed select{width:auto;padding:5px 8px;border-radius:10px;font-size:13px}
+.ed button{background:transparent;color:var(--tx);border:1px solid var(--bd);border-radius:999px;padding:4px 11px;font:inherit;font-size:12.5px;cursor:pointer}
+.ed button:hover{border-color:var(--or);color:var(--gold)}
+.det{font-size:13px;color:var(--mu);margin-top:8px;border-left:2px solid var(--bd);padding-left:10px}
+.det a{color:var(--gold)}
+.w{color:var(--gold);font-size:12.5px;margin-top:4px}
+.add{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;border-top:1px solid var(--bd);padding-top:14px}
+.add select{flex:1;min-width:180px}
+.add .btn{margin:0;padding:10px 18px;font-size:14px}
+#map{height:380px;border-radius:16px;border:1px solid var(--bd);margin-top:10px;background:#0b0605;overflow:hidden}
+.mk{background:var(--or);color:#fff;border:2px solid var(--gold);border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font:600 12px Poppins,sans-serif}
+.leaflet-container{font-family:Poppins,sans-serif}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+.leaflet-popup-content{margin:10px 12px;font-size:13px}.leaflet-popup-content b{color:var(--gold)}
+.leaflet-container a.leaflet-popup-close-button{color:var(--mu)}
+.mapfb{padding:14px;color:var(--mu);font-size:14px}.mapfb a{color:var(--gold)}
+#printArea{display:none}
+@media (max-width:480px){.hero h1{font-size:34px}.pic{width:72px;height:72px;font-size:24px}.stop .t{min-width:62px}.card{padding:18px 14px}#map{height:320px}}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media print{
+  body.printing{background:#fff;color:#000}
+  body.printing>*:not(#printArea){display:none!important}
+  body.printing #printArea{display:block;padding:0 6px;font:13px/1.45 Poppins,Arial,sans-serif;color:#000}
+  #printArea h1,#printArea h2{font-family:"Playfair Display",Georgia,serif;color:#000;margin:14px 0 6px}
+  #printArea .pr{display:flex;gap:10px;padding:6px 0;border-top:1px solid #ccc;page-break-inside:avoid}
+  #printArea .pr b.t{min-width:150px}
+  #printArea small{color:#444}
+}
 </style>
 </head>
 <body>
@@ -47,181 +100,567 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:18px 14px 30px;b
 <h2>Tell us about your trip</h2>
 <div class="bar"><i id="pg"></i></div>
 <div id="s1">
-<h3>1. Group, days and budget</h3>
-<label>Number of people</label><input id="ppl" type="number" min="1" max="20" value="2">
-<label>How many days in Prayagraj?</label><select id="days"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select>
-<label>Total budget for the group (₹)</label><input id="bud" type="number" min="500" step="500" value="8000">
-<label>Starting from</label><select id="from"></select>
-<label>Where will you stay?</label><select id="stay"><option value="600">Budget stay / dharamshala (~₹600 per room)</option><option value="1500">Standard hotel (~₹1500 per room)</option><option value="0">No stay needed</option></select>
+<h3>1. Group and days</h3>
+<label for="ppl">Number of people</label><input id="ppl" type="number" min="1" max="50" value="2" inputmode="numeric">
+<label for="days">How many days in Prayagraj?</label><select id="days"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select>
+<label for="from">Starting from</label><select id="from"></select>
+<label for="st">Preferred starting time each day</label><input id="st" type="time" value="06:00">
+<label for="dt">Trip start date <span class="opt">(optional, lets us avoid weekly closing days)</span></label><input id="dt" type="date">
+<p class="err" id="err1"></p>
 <button class="btn" data-go="2">Next →</button>
 </div>
 <div id="s2" class="hide">
 <h3>2. What do you enjoy?</h3><p class="mu">Pick one or more</p>
-<div class="chips" id="int"><button class="chip on" data-v="sp">🛕 Spiritual</button><button class="chip on" data-v="hi">🏛️ History &amp; culture</button><button class="chip" data-v="na">🌅 Nature &amp; views</button><button class="chip" data-v="fo">🍲 Street food lover</button></div>
-<label>Trip pace</label>
-<div class="chips" id="pace"><button class="chip" data-v="2">Relaxed</button><button class="chip on" data-v="3">Balanced</button><button class="chip" data-v="4">Packed</button></div>
+<div class="chips" id="int"><button class="chip on" data-v="sp">🙏 Spiritual places</button><button class="chip on" data-v="hi">🏛️ History &amp; culture</button><button class="chip" data-v="na">🌅 Nature &amp; sightseeing</button><button class="chip" data-v="fo">🍲 Local food</button><button class="chip" data-v="re">🛕 Religious tourism</button></div>
+<label>Travel pace</label>
+<div class="chips" id="pace"><button class="chip" data-v="r">Relaxed</button><button class="chip on" data-v="b">Balanced</button><button class="chip" data-v="p">Packed</button></div>
 <label>Food preference</label>
-<div class="chips" id="diet"><button class="chip" data-v="veg">🥦 Pure veg</button><button class="chip on" data-v="both">🍗 Veg &amp; non-veg</button></div>
+<div class="chips" id="diet"><button class="chip" data-v="veg">🥦 Vegetarian</button><button class="chip on" data-v="both">🍗 Vegetarian &amp; non-vegetarian</button></div>
+<p class="err" id="err2"></p>
 <button class="btn" id="mk">Make my plan</button><button class="btn g" data-go="1">← Back</button>
+<p class="mu hide" id="busy" style="margin-top:14px"><span class="spin"></span>Checking travel times and building your timetable…</p>
 </div>
 </div>
-<div id="out" class="hide"></div>
+
+<div id="out" class="hide">
+  <div class="card" id="sum"></div>
+  <div class="card" id="dayc"></div>
+  <div class="card" id="mapc">
+    <h2>Route map</h2>
+    <div class="chips" id="mapmode"><button class="chip on" data-act="map" data-v="day">This day</button><button class="chip" data-act="map" data-v="all">All days</button></div>
+    <div id="map" role="region" aria-label="Map of planned stops"></div>
+    <p class="mu" id="mapnote" style="margin-top:10px"></p>
+  </div>
+</div>
+
 <div class="card" id="all"><h2>All places we know</h2><p class="mu" id="cnt"></p>
 <div class="chips" id="flt"><button class="chip on" data-v="a">All</button><button class="chip" data-v="s">Sights</button><button class="chip" data-v="f">Food</button></div><div id="list"></div></div>
 </main>
-<footer>Prices are rough estimates per person and may change. Check timings locally before you go.</footer>
+<div id="printArea"></div>
+<footer>Timings and travel times are approximate. Opening hours shown are typical and unverified, so please confirm locally before you go.</footer>
 
-<!-- Your images file. Keep it in the same folder as this page -->
-<script src="photo.js"></script>
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
-// Sights: [name, area, tags(sp/hi/na), cost per person ₹, best slot(m/a/e/F=day trip), hours, about]
-var S=[
-["Triveni Sangam & Boat Ride","Sangam","sp,na",120,"m",2,"Meeting point of Ganga, Yamuna and the mythical Saraswati. Take a shared boat to the confluence."],
-["Evening Ganga Aarti","Sangam / Saraswati Ghat","sp",0,"e",1,"Lamps, bells and chants by the water at dusk."],
-["Allahabad Fort (Akbar’s Qila)","Sangam","hi",0,"a",1.5,"Built in 1583 by Akbar. Only a part is open to visitors, so carry an ID."],
-["Patalpuri Temple & Akshayavat","Inside the Fort","sp,hi",0,"a",1,"Underground temple and the ancient banyan tree. Access rules can change."],
-["Bade Hanuman Mandir","Sangam","sp",0,"m",1,"Rare reclining Hanuman idol, famous for the Ganga flooding it every monsoon."],
-["Kumbh Mela Kshetra Walk","Sangam","sp,na",0,"m",1.5,"Walk the wide riverbank ground where the Kumbh and Magh Mela are held."],
-["Shankar Viman Mandapam","Near Sangam","sp,hi",20,"a",1,"Tall four-storey South Indian style temple with fine carvings."],
-["Anand Bhawan","Civil Lines","hi",50,"a",1.5,"Nehru family home turned museum of the freedom movement."],
-["Swaraj Bhawan","Civil Lines","hi",0,"a",1,"Historic Congress headquarters next to Anand Bhawan."],
-["Jawahar Planetarium","Civil Lines","hi",60,"a",1,"Sky shows in a planetarium beside Anand Bhawan."],
-["Khusro Bagh","Near Railway Stn","hi,na",0,"m",1,"Quiet Mughal garden with sandstone tombs of Jahangir’s family."],
-["Chandrashekhar Azad Park","Civil Lines","hi,na",0,"e",1.5,"Huge Victorian park where Azad made his last stand. Good for an evening walk."],
-["Allahabad Museum","Civil Lines","hi",50,"a",1.5,"Sculptures, terracottas, paintings and Nehru-related collections."],
-["All Saints Cathedral (Patthar Girja)","Civil Lines","hi",0,"m",0.5,"Gothic stone church from 1887."],
-["Allahabad University","Civil Lines","hi",0,"a",1,"Indo-Gothic Senate House of the “Oxford of the East”."],
-["Mankameshwar Temple","Yamuna bank","sp",0,"m",1,"Peaceful Shiva temple close to the Fort."],
-["Alopi Devi Mandir","Alopibagh","sp",0,"m",1,"Shakti Peeth where a palanquin is worshipped instead of an idol."],
-["Nagvasuki Temple","Daraganj","sp",0,"m",1,"Ancient temple of Nag Vasuki on the Ganga bank."],
-["Saraswati Ghat & Yamuna Bridge Sunset","Yamuna","na",0,"e",1.5,"Riverside promenade with the lit-up cable bridge at sunset."],
-["Bharadwaj Ashram","Colonelganj","sp,hi",0,"m",1,"Ashram of sage Bharadwaj, linked to the Ramayana."],
-["Minto Park","Near Yamuna","hi,na",0,"e",1,"Where the 1858 proclamation was read. Lion pillar and gardens."],
-["Jhunsi & Samudra Koop","Across Ganga","hi",0,"a",1.5,"Ancient mound and the well linked to Samudragupta."],
-["Kalyani Devi Temple","Mutthiganj","sp",0,"m",1,"Old goddess temple with big Navratri crowds."],
-["Shringverpur Dham","40 km, day trip","sp,hi,na",300,"F",5,"Ramayana site where Nishadraj welcomed Ram. Cost includes local transport."],
-["Kaushambi Ruins & Jain Temples","60 km, day trip","hi,sp",350,"F",5,"Capital of the ancient Vatsa kingdom with Buddhist and Jain heritage."]];
-// Food: [name, area, cost per person ₹, meal(b/l/s), nonveg?, about]
-var F=[
-["Loknath Gali Kachori-Sabzi","Chowk",60,"b",0,"Crisp kachoris with spicy aloo sabzi, a Prayagraj breakfast classic."],
-["Dahi-Jalebi Breakfast","Chowk",50,"b",0,"Hot jalebi with thick dahi. Sweet start to the day."],
-["Aloo Puri-Sabzi Stalls","Daraganj / Sangam",50,"b",0,"Pilgrim-style puri breakfast near the ghats."],
-["Katra Bread Pakora & Chai","Katra",40,"b",0,"Student favourite near the university."],
-["Indian Coffee House","Civil Lines",150,"l",0,"Old-school coffee house since the 1950s. Dosa, sandwiches, cutlets."],
-["Litti-Chokha Stalls","Civil Lines",80,"l",0,"Smoky baked litti with chokha and ghee."],
-["Civil Lines Veg Thali","Civil Lines",200,"l",0,"Full North Indian thali with dal, sabzi, roti and sweet."],
-["Dhaba Dal-Tadka & Roti","GT Road",150,"l",0,"Simple tandoori roti, dal fry and paneer."],
-["Tikka Biryani & Kebabs","Chowk / Khuldabad",250,"l",1,"Smoky tikka and fragrant biryani from local kebab lanes."],
-["Mutton Korma & Rumali Roti","Rani Mandi",300,"l",1,"Rich Mughlai gravy with soft rumali roti."],
-["Chicken Tikka Rolls","Civil Lines",180,"l",1,"Quick street rolls and tandoori platters."],
-["Allahabadi Surkha Amrood","Local fruit stalls",60,"s",0,"Famous red-pink guava with black salt. Best from October to February."],
-["Sangam Ghat Chai & Samosa","Sangam",40,"s",0,"Kulhad chai and hot samosa by the river."],
-["Imarti & Malai Puri","Chowk",70,"s",0,"Syrupy imarti and creamy malai sweets."],
-["Thandai & Kesar Lassi","Chowk",60,"s",0,"Cool, nutty and saffron drinks."],
-["Chaat & Golgappa","Civil Lines",60,"s",0,"Tangy tikki, papdi chaat and golgappe."],
-["Rasgulla & Sweet Shops","Civil Lines",70,"s",0,"Fresh Bengali and UP sweets to pack home."],
-["Rabri Falooda","Chowk",70,"s",0,"Thick rabri, falooda sev and cold milk."],
-["Egg Rolls & Omelette Stalls","Civil Lines",60,"s",1,"Late-evening egg rolls and bread omelette."]];
-var CITY={"Mathura":600,"Delhi":800,"Lucknow":300,"Varanasi":200,"Kanpur":250,"Patna":450,"Bhopal":900,"Jaipur":1200,"Mumbai":1800,"Kolkata":1100,"Prayagraj (local)":100};
+(function(){
+"use strict";
 
-var $=function(s){return document.querySelector(s)};
-$("#from").innerHTML=Object.keys(CITY).map(function(c){return "<option"+(c=="Mathura"?" selected":"")+">"+c+"</option>"}).join("");
-var inr=function(n){return "₹"+Math.round(n).toLocaleString("en-IN")};
-var tm=function(m){var h=Math.floor(m/60),a=h>=12?"PM":"AM";return (h%12||12)+":"+("0"+m%60).slice(-2)+" "+a};
-
-/* ---------- photo.js connection ----------
-   Works if photo.js defines a list or object named PHOTOS, photos, images,
-   IMAGES, placeImages or placePhotos. Each item can be
-   {name:"Anand Bhawan", src:"img/anand.jpg"}  or  "Anand Bhawan":"img/anand.jpg".
-   Names are matched loosely, ignoring case, spaces and symbols. */
-var IDX=null;
-function norm(s){return String(s).toLowerCase().replace(/[^a-z0-9]/g,"")}
-function pick(v){
-  if(!v)return "";if(typeof v=="string")return v;if(Array.isArray(v))return pick(v[0]);
-  return v.src||v.url||v.image||v.img||v.photo||"";
-}
-function buildIdx(){
-  IDX=[];var D=null;
-  ["PHOTOS","photos","images","IMAGES","placeImages","placePhotos"].forEach(function(k){try{if(!D)D=eval(k)}catch(e){}});
-  if(!D)return;
-  if(Array.isArray(D))D.forEach(function(it){if(it&&typeof it=="object"){var n=it.name||it.title||it.place||it.id||it.key,u=pick(it);if(n&&u)IDX.push([norm(n),u])}});
-  else Object.keys(D).forEach(function(k){var u=pick(D[k]);if(u)IDX.push([norm(k),u])});
-}
-function photo(n){
-  if(!IDX)buildIdx();var k=norm(n),i,e;
-  for(i=0;i<IDX.length;i++)if(IDX[i][0]==k)return IDX[i][1];
-  for(i=0;i<IDX.length;i++){e=IDX[i][0];if(e.length>3&&(k.indexOf(e)>-1||e.indexOf(k)>-1))return IDX[i][1]}
-  return "";
-}
-function bad(el,e){el.outerHTML='<div class="ph">'+e+'</div>'}
-function ph(name,e){
-  var u=photo(name);
-  return u?`<img class="ph" loading="lazy" alt="" src="${u.replace(/"/g,"&quot;")}" onerror="bad(this,'${e}')">`:`<div class="ph">${e}</div>`;
-}
-/* ----------------------------------------- */
-
-var st=function(n){$("#s1").classList.toggle("hide",n!=1);$("#s2").classList.toggle("hide",n!=2);$("#pg").style.width=(n*50)+"%"};st(1);
-document.addEventListener("click",function(e){
-  var c=e.target.closest(".chip");
-  if(c){var g=c.parentNode,multi=g.id=="int";
-    if(multi)c.classList.toggle("on");else{g.querySelectorAll(".chip").forEach(function(x){x.classList.remove("on")});c.classList.add("on")}
-    if(g.id=="flt")list(c.dataset.v)}
-  var b=e.target.closest("[data-go]");if(b){st(+b.dataset.go);$("#form").scrollIntoView()}
-});
-function sel(id){return [].map.call(document.querySelectorAll("#"+id+" .chip.on"),function(x){return x.dataset.v})}
-
-$("#mk").onclick=function(){
-  var ppl=Math.max(1,+$("#ppl").value||1),days=+$("#days").value,bud=+$("#bud").value||0,city=$("#from").value,rate=+$("#stay").value;
-  var ints=sel("int"),pace=+sel("pace")[0],diet=sel("diet")[0],food=ints.indexOf("fo")>-1;
-  var travel=CITY[city]*ppl,nights=Math.max(days-1,0),stay=Math.ceil(ppl/2)*rate*nights;
-  var rem=bud-travel-stay,tight=rem<days*ppl*250,used={},foodTot=0,entry=0;
-  var cap=Math.max(rem,0)/ppl/days*0.6/4;
-  function pf(meal,d){
-    var pool=F.filter(function(f){return f[3]==meal&&!(diet=="veg"&&f[4])&&!used[f[0]]});
-    if(!pool.length){used={};return pf(meal,d)}
-    var ok=pool.filter(function(f){return f[2]<=cap});
-    if(!ok.length)ok=pool.slice().sort(function(a,b){return a[2]-b[2]}).slice(0,2);
-    var f=ok[d%ok.length];used[f[0]]=1;foodTot+=f[2]*ppl;return f}
-  var days_=[];
-  for(var d=0;d<days;d++){var it=[];
-    it.push([450,"f",pf("b",d)]);it.push([750,"f",pf("l",d)]);it.push([990,"f",pf("s",d)]);it.push([1170,"f",pf("l",d+1)]);
-    if(food)it.push([660,"f",pf("s",d+1)]);days_.push(it)}
-  var rem2=bud-travel-stay-foodTot,sc=function(x){return x[2].split(",").filter(function(t){return ints.indexOf(t)>-1}).length};
-  var pool=S.filter(function(x){return x[4]!="F"}).sort(function(a,b){return sc(b)-sc(a)}),us={};
-  var far=S.filter(function(x){return x[4]=="F"}).sort(function(a,b){return sc(b)-sc(a)})[0];
-  function ps(slot){
-    var fit=function(x,ex){return !us[x[0]]&&(x[3]*ppl<=rem2||x[3]==0)&&(ex?x[4]==slot:(slot=="e"?x[4]!="m":x[4]!="e"))};
-    var x=pool.filter(function(x){return fit(x,1)})[0]||pool.filter(function(x){return fit(x,0)})[0];
-    if(x){us[x[0]]=1;rem2-=x[3]*ppl;entry+=x[3]*ppl}return x}
-  var slots={2:["m","e"],3:["m","a","e"],4:["m","a","a2","e"]}[pace],at={m:540,a:840,a2:915,e:1050};
-  for(var d=0;d<days;d++){
-    var sl=slots.slice();
-    if(d==days-1&&days>=3&&far&&far[3]*ppl<=rem2&&!tight){rem2-=far[3]*ppl;entry+=far[3]*ppl;days_[d].push([540,"s",far]);sl=sl.filter(function(s){return s=="e"})}
-    sl.forEach(function(s){var x=ps(s[0]=="a"?"a":s);if(x)days_[d].push([at[s],"s",x])})}
-  var total=travel+stay+foodTot+entry,left=bud-total;
-  var h='<div class="card"><h2>Your plan for '+ppl+(ppl>1?" people":" person")+', '+days+(days>1?" days":" day")+'</h2><p class="mu">From '+city+' · '+inr(bud)+' budget</p><div class="sum"><span>Travel (round trip, approx.)</span><b>'+inr(travel)+'</b><span>Stay ('+nights+(nights==1?" night":" nights")+')</span><b>'+inr(stay)+'</b><span>Food</span><b>'+inr(foodTot)+'</b><span>Entry, boats &amp; day trips</span><b>'+inr(entry)+'</b><span><b>Total estimate</b></span><b>'+inr(total)+'</b><span>'+(left>=0?"Left from budget":"Over budget by")+'</span><b>'+inr(Math.abs(left))+'</b></div>';
-  if(rem<0)h+='<div class="warn">Travel and stay alone cross your budget. Try fewer days, a cheaper stay or a bigger budget.</div>';
-  else if(tight)h+='<div class="warn">Budget is tight, so we picked free and low-cost places and cheaper food.</div>';
-  h+='<button class="btn g" style="margin-left:0" onclick="$(\'#out\').classList.add(\'hide\');$(\'#form\').classList.remove(\'hide\');$(\'#form\').scrollIntoView()">Edit answers</button></div>';
-  days_.forEach(function(it,i){
-    it.sort(function(a,b){return a[0]-b[0]});
-    h+='<div class="card"><h2>Day '+(i+1)+'</h2>';
-    it.forEach(function(p){var x=p[2],f=p[1]=="f";
-      var lab=f?({b:"Breakfast",l:"Meal",s:"Snack"}[x[3]]):"";
-      if(f&&x[3]=="l")lab=p[0]<900?"Lunch":"Dinner";
-      h+='<div class="stop"><div class="t">'+tm(p[0])+'</div><div class="c"><h4>'+x[0]+(f?'<span class="tag">'+lab+(x[4]?" · non-veg":"")+'</span>':'')+'</h4><div class="m">'+x[1]+' · '+(f?inr(x[2])+" per person":(x[3]?inr(x[3])+" per person · ":"Free · ")+x[5]+" hr")+'</div><p>'+x[x.length-1]+'</p></div>'+ph(x[0],f?"🍽️":"📍")+'</div>'});
-    h+='</div>'});
-  $("#out").innerHTML=h;$("#out").classList.remove("hide");$("#form").classList.add("hide");$("#out").scrollIntoView();
+/* ================= CONFIG =================
+   No API keys are used here. Tiles come from OpenStreetMap and routing from the public OSRM demo server.
+   For a live production site, point routeBase / tileUrl at your own backend or provider. Keep any secret key on the server only.
+   localImages lets you drop in official photos you have rights to, e.g. { anand:"img/anand-bhawan.jpg" }.  */
+var CONFIG={
+  tileUrl:"https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+  tileAttr:"&copy; OpenStreetMap contributors",
+  routeBase:"https://router.project-osrm.org",
+  wikiBase:"https://en.wikipedia.org/api/rest_v1/page/summary/",
+  localImages:{},
+  cityKmh:20, detour:1.4
 };
 
+/* ================= HELPERS ================= */
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var hm=function(s){var a=s.split(":");return (+a[0])*60+(+a[1])};
+var tm=function(m){m=((Math.round(m)%1440)+1440)%1440;var h=Math.floor(m/60),a=h>=12?"PM":"AM";return (h%12||12)+":"+("0"+(m%60)).slice(-2)+" "+a};
+var t24=function(m){m=((Math.round(m)%1440)+1440)%1440;return ("0"+Math.floor(m/60)).slice(-2)+":"+("0"+(m%60)).slice(-2)};
+var fd=function(m){var h=Math.floor(m/60),r=m%60;return h?(h+" hr"+(r?" "+r+" min":"")):(r+" min")};
+var DN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var PACE={r:"Relaxed",b:"Balanced",p:"Packed"};
+var TL={sp:"Spiritual",hi:"History & culture",na:"Nature & views",re:"Religious"};
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
+function hav(a,b){var r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r,x=Math.pow(Math.sin(dl/2),2)+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.pow(Math.sin(dn/2),2);return 12742*Math.asin(Math.sqrt(x))}
+function fetchJSON(url,ms){
+  var c=window.AbortController?new AbortController():null,id=setTimeout(function(){if(c)c.abort()},ms||7000);
+  return fetch(url,c?{signal:c.signal}:{}).then(function(r){clearTimeout(id);if(!r.ok)throw new Error("HTTP "+r.status);return r.json()},function(e){clearTimeout(id);throw e});
+}
+
+/* ================= DATA =================
+   ll = approximate latitude/longitude (NOT surveyed; verify before relying on them).
+   o/c = typical opening/closing time (NOT verified). x = weekdays usually closed (0=Sun).
+   d = suggested visit minutes. p = best time (m/a/e). pop = general popularity 1-5. w = Wikipedia article titles tried for a photo. */
+function P(id,n,a,t,ll,d,o,c,x,p,pop,w,about,km){
+  var r={id:id,n:n,a:a,t:t.split(","),ll:ll,d:d,o:hm(o),c:hm(c),x:x||[],p:p,pop:pop,w:w||[],about:about,km:km||0};
+  if(km)r.trip=Math.round(km*1.3/40*60/5)*5;
+  return r;
+}
+var SIGHTS=[
+P("sangam","Triveni Sangam & Boat Ride","Sangam","sp,na,re",[25.4272,81.8886],120,"05:30","17:30",[],"m",5,["Triveni_Sangam"],"Meeting point of Ganga, Yamuna and the mythical Saraswati. Take a shared boat to the confluence."),
+P("aarti","Evening Ganga Aarti","Sangam / Saraswati Ghat","sp,re",[25.4281,81.8870],60,"17:30","19:30",[],"e",4,["Triveni_Sangam"],"Lamps, bells and chants by the water at dusk. Start time follows sunset, so it changes through the year."),
+P("fort","Allahabad Fort (Akbar’s Qila)","Sangam","hi",[25.4285,81.8770],75,"09:00","17:00",[],"a",3,["Allahabad_Fort","Prayagraj_Fort"],"Built in 1583 by Akbar. Only a part is open to visitors, so carry an ID."),
+P("patalpuri","Patalpuri Temple & Akshayavat","Inside the Fort","sp,re,hi",[25.4288,81.8772],60,"09:00","17:00",[],"a",3,["Patalpuri_Temple","Akshaya_Vat"],"Underground temple and the ancient banyan tree. Access rules can change."),
+P("hanuman","Bade Hanuman Mandir","Sangam","re,sp",[25.4322,81.8700],45,"05:30","21:00",[],"m",4,["Bade_Hanuman_Temple","Hanuman_Temple,_Allahabad","Bade_Hanuman_Ji_Temple"],"Rare reclining Hanuman idol, famous for the Ganga flooding it every monsoon."),
+P("kumbh","Kumbh Mela Kshetra Walk","Sangam","sp,na",[25.4260,81.8830],75,"05:00","19:00",[],"m",3,["Kumbh_Mela"],"Walk the wide riverbank ground where the Kumbh and Magh Mela are held."),
+P("shankar","Shankar Viman Mandapam","Near Sangam","re,hi",[25.4300,81.8738],45,"06:00","19:00",[],"a",3,["Shankar_Viman_Mandapam","Shankar_Viman_Mandapam,_Allahabad"],"Tall four-storey South Indian style temple with fine carvings."),
+P("anand","Anand Bhawan","Civil Lines","hi",[25.4583,81.8475],90,"09:30","17:00",[1],"a",5,["Anand_Bhavan","Anand_Bhawan"],"Nehru family home turned museum of the freedom movement."),
+P("swaraj","Swaraj Bhawan","Civil Lines","hi",[25.4580,81.8479],45,"09:30","17:00",[1],"a",3,["Swaraj_Bhavan","Swaraj_Bhawan"],"Historic Congress headquarters next to Anand Bhawan."),
+P("planet","Jawahar Planetarium","Civil Lines","hi",[25.4584,81.8472],60,"10:00","17:00",[],"a",2,["Jawahar_Planetarium,_Allahabad","Jawahar_Planetarium"],"Sky shows in a planetarium beside Anand Bhawan. Show times vary."),
+P("khusro","Khusro Bagh","Near Railway Stn","hi,na",[25.4430,81.8190],45,"06:00","18:00",[],"m",3,["Khusro_Bagh"],"Quiet Mughal garden with sandstone tombs of Jahangir’s family."),
+P("azad","Chandrashekhar Azad Park","Civil Lines","hi,na",[25.4612,81.8522],75,"05:00","19:30",[],"e",3,["Chandrashekhar_Azad_Park","Chandra_Shekhar_Azad_Park","Alfred_Park"],"Huge Victorian park where Azad made his last stand. Good for an evening walk."),
+P("museum","Allahabad Museum","Civil Lines","hi",[25.4618,81.8517],90,"10:00","17:00",[1],"a",3,["Allahabad_Museum"],"Sculptures, terracottas, paintings and Nehru-related collections."),
+P("cathedral","All Saints Cathedral (Patthar Girja)","Civil Lines","hi",[25.4538,81.8400],30,"09:00","17:00",[],"m",2,["All_Saints_Cathedral,_Allahabad","All_Saints_Cathedral,_Prayagraj"],"Gothic stone church from 1887."),
+P("univ","Allahabad University","Civil Lines","hi",[25.4640,81.8610],45,"09:00","17:00",[],"a",2,["University_of_Allahabad"],"Indo-Gothic Senate House of the “Oxford of the East”."),
+P("manka","Mankameshwar Temple","Yamuna bank","re,sp",[25.4290,81.8700],45,"05:00","21:00",[],"m",2,["Mankameshwar_Temple"],"Peaceful Shiva temple close to the Fort."),
+P("alopi","Alopi Devi Mandir","Alopibagh","re,sp",[25.4390,81.8780],45,"05:00","21:00",[],"m",3,["Alopi_Devi_Mandir","Alop_Shankari_Temple"],"Shakti Peeth where a palanquin is worshipped instead of an idol."),
+P("nag","Nagvasuki Temple","Daraganj","re",[25.4465,81.8760],45,"05:00","20:00",[],"m",2,["Nagvasuki_Temple"],"Ancient temple of Nag Vasuki on the Ganga bank."),
+P("sarasw","Saraswati Ghat & Yamuna Bridge Sunset","Yamuna","na,sp",[25.4296,81.8645],75,"16:00","19:00",[],"e",3,["Saraswati_Ghat","Saraswati_Ghat,_Allahabad"],"Riverside promenade with the lit-up cable bridge at sunset."),
+P("bhar","Bharadwaj Ashram","Colonelganj","sp,hi,re",[25.4510,81.8405],45,"06:00","19:00",[],"m",2,["Bharadwaj_Ashram","Bharadwaj_Ashram,_Prayagraj"],"Ashram of sage Bharadwaj, linked to the Ramayana."),
+P("minto","Minto Park","Near Yamuna","hi,na",[25.4307,81.8640],45,"06:00","19:00",[],"e",2,["Minto_Park,_Allahabad","Minto_Park,_Prayagraj"],"Where the 1858 proclamation was read. Lion pillar and gardens."),
+P("jhunsi","Jhunsi & Samudra Koop","Across Ganga","hi,sp",[25.4275,81.9100],75,"06:00","18:00",[],"a",2,["Jhusi","Jhunsi"],"Ancient mound and the well linked to Samudragupta."),
+P("kalyani","Kalyani Devi Temple","Mutthiganj","re",[25.4490,81.8350],45,"05:00","20:00",[],"m",2,["Kalyani_Devi_Temple"],"Old goddess temple with big Navratri crowds."),
+/* Day trips: no coordinates stored, so they are not drawn on the map. km is the rough distance from the original data (unverified). */
+P("shring","Shringverpur Dham","40 km, day trip","sp,hi,na,re",null,240,"08:00","17:00",[],"a",2,["Shringverpur","Shringaverapura"],"Ramayana site where Nishadraj welcomed Ram. A full half-day trip outside the city.",40),
+P("kaush","Kaushambi Ruins & Jain Temples","60 km, day trip","hi,sp",null,270,"08:00","17:00",[],"a",2,["Kaushambi","Kosambi"],"Capital of the ancient Vatsa kingdom with Buddhist and Jain heritage.",60)
+];
+function Fd(id,n,a,m,nv,w,about){return {id:id,n:n,a:a,m:m,nv:nv,w:w||[],about:about}}
+var FOOD=[
+Fd("kachori","Loknath Gali Kachori-Sabzi","Chowk","b",0,["Kachori"],"Crisp kachoris with spicy aloo sabzi, a Prayagraj breakfast classic."),
+Fd("jalebi","Dahi-Jalebi Breakfast","Chowk","b",0,["Jalebi"],"Hot jalebi with thick dahi. Sweet start to the day."),
+Fd("puri","Aloo Puri-Sabzi Stalls","Daraganj / Sangam","b",0,["Poori"],"Pilgrim-style puri breakfast near the ghats."),
+Fd("bpakora","Katra Bread Pakora & Chai","Katra","b",0,["Bread_pakora"],"Student favourite near the university."),
+Fd("icf","Indian Coffee House","Civil Lines","l",0,[],"Old-school coffee house since the 1950s. Dosa, sandwiches, cutlets."),
+Fd("litti","Litti-Chokha Stalls","Civil Lines","l",0,["Litti_chokha"],"Smoky baked litti with chokha and ghee."),
+Fd("thali","Civil Lines Veg Thali","Civil Lines","l",0,["Thali"],"Full North Indian thali with dal, sabzi, roti and sweet."),
+Fd("dhaba","Dhaba Dal-Tadka & Roti","GT Road","l",0,["Dal_fry","Dal"],"Simple tandoori roti, dal fry and paneer."),
+Fd("biryani","Tikka Biryani & Kebabs","Chowk / Khuldabad","l",1,["Biryani"],"Smoky tikka and fragrant biryani from local kebab lanes."),
+Fd("korma","Mutton Korma & Rumali Roti","Rani Mandi","l",1,["Korma"],"Rich Mughlai gravy with soft rumali roti."),
+Fd("tikkaroll","Chicken Tikka Rolls","Civil Lines","l",1,["Kati_roll"],"Quick street rolls and tandoori platters."),
+Fd("amrood","Allahabadi Surkha Amrood","Local fruit stalls","s",0,["Guava"],"Famous red-pink guava with black salt. Best from October to February."),
+Fd("samosa","Sangam Ghat Chai & Samosa","Sangam","s",0,["Samosa"],"Kulhad chai and hot samosa by the river."),
+Fd("imarti","Imarti & Malai Puri","Chowk","s",0,["Imarti"],"Syrupy imarti and creamy malai sweets."),
+Fd("thandai","Thandai & Kesar Lassi","Chowk","s",0,["Thandai"],"Cool, nutty and saffron drinks."),
+Fd("chaat","Chaat & Golgappa","Civil Lines","s",0,["Pani_puri"],"Tangy tikki, papdi chaat and golgappe."),
+Fd("sweets","Rasgulla & Sweet Shops","Civil Lines","s",0,["Rasgulla"],"Fresh Bengali and UP sweets to pack home."),
+Fd("rabri","Rabri Falooda","Chowk","s",0,["Falooda"],"Thick rabri, falooda sev and cold milk."),
+Fd("egg","Egg Rolls & Omelette Stalls","Civil Lines","s",1,["Kati_roll"],"Late-evening egg rolls and bread omelette.")
+];
+var PM={},FM={};SIGHTS.forEach(function(p){PM[p.id]=p});FOOD.forEach(function(f){FM[f.id]=f});
+/* Rough road distance from the starting city (unverified, for a travel note only). */
+var CITY={"Mathura":600,"Delhi":650,"Lucknow":200,"Varanasi":125,"Kanpur":195,"Patna":330,"Bhopal":650,"Jaipur":850,"Mumbai":1400,"Kolkata":750,"Prayagraj (local)":0,"Other city":null};
+$("#from").innerHTML=Object.keys(CITY).map(function(c){return "<option"+(c==="Mathura"?" selected":"")+">"+esc(c)+"</option>"}).join("");
+
+/* ================= TRAVEL TIMES ================= */
+var TM={src:"est",osrm:null,tried:false};
+function tt(a,b){
+  if(a===b)return 0;
+  var A=PM[a],B=PM[b];
+  if(!A.ll||!B.ll)return A.trip||B.trip||30;
+  if(TM.osrm&&TM.osrm[a]&&typeof TM.osrm[a][b]==="number")return Math.max(5,Math.round(TM.osrm[a][b]/60*1.3/5)*5);
+  var km=hav(A.ll,B.ll);
+  return Math.max(5,Math.round((km*CONFIG.detour/CONFIG.cityKmh*60+3)/5)*5);
+}
+function loadMatrix(){
+  if(TM.tried)return Promise.resolve();
+  TM.tried=true;
+  var pl=SIGHTS.filter(function(p){return p.ll});
+  var co=pl.map(function(p){return p.ll[1]+","+p.ll[0]}).join(";");
+  return fetchJSON(CONFIG.routeBase+"/table/v1/driving/"+co+"?annotations=duration",8000).then(function(j){
+    if(!j||j.code!=="Ok"||!Array.isArray(j.durations)||j.durations.length!==pl.length)throw new Error("bad matrix");
+    var m={};
+    pl.forEach(function(a,i){m[a.id]={};pl.forEach(function(b,k){var v=j.durations[i]&&j.durations[i][k];if(typeof v==="number"&&isFinite(v))m[a.id][b.id]=v})});
+    TM.osrm=m;TM.src="live";
+  }).catch(function(){TM.osrm=null;TM.src="est"});
+}
+
+/* ================= ITINERARY ENGINE ================= */
+var MEALMIN={b:45,l:60,d:60,s:30};
+function dayDate(o,di){return o.date?new Date(o.date.getFullYear(),o.date.getMonth(),o.date.getDate()+di):null}
+function pickFood(kind,area,o,rnd,uF){
+  var type=kind==="d"?"l":kind;
+  var pool=FOOD.filter(function(f){return f.m===type&&!(o.veg&&f.nv)});
+  var fresh=pool.filter(function(f){return !uF[f.id]});
+  if(!fresh.length){pool.forEach(function(f){delete uF[f.id]});fresh=pool.slice()}
+  var tok=function(s){return String(s||"").toLowerCase().split(/[^a-z]+/).filter(function(w){return w.length>3&&w!=="near"})};
+  var at=tok(area);
+  var rank=fresh.map(function(f){return {f:f,m:tok(f.a).some(function(w){return at.indexOf(w)>-1})?0:1,r:rnd()}});
+  rank.sort(function(x,y){return x.m-y.m||x.r-y.r});
+  var f=rank[0].f;uF[f.id]=1;return f;
+}
+function oneDay(di,o,rnd,uS,uF){
+  var D={start:o.start,stops:[]},t=o.start,cur=null,cnt=0,free=0,rest=false,date=dayDate(o,di);
+  var did={b:o.start>=600,l:o.start>=810,d:false,s1:false,s2:false};
+  var f=o.pace==="r"?1.2:o.pace==="p"?0.85:1;
+  var sightInt=o.ints.some(function(x){return x!=="fo"});
+  function sc(p){return p.t.filter(function(x){return o.ints.indexOf(x)>-1}).length}
+  function closed(p){return date&&p.x.indexOf(date.getDay())>-1}
+  function best(mw){
+    var b=null;mw=mw||50;
+    SIGHTS.forEach(function(p){
+      if(p.trip||uS[p.id]||closed(p))return;
+      var tr=cur?tt(cur,p.id):0,arr=t+tr,st=Math.max(arr,p.o),wait=st-arr;
+      if(wait>mw)return;
+      var dd=Math.max(20,Math.round(p.d*f/5)*5),en=st+dd;
+      if(en>p.c)return;
+      var m=sc(p),cost=tr+wait*0.5-m*18-p.pop*2+(m||!sightInt?0:60)+rnd()*6;
+      if(p.p==="m"&&st>=720)cost+=15;
+      if(p.p==="a"&&st<660)cost+=12;
+      if(p.p==="e"&&st<960)cost+=40;
+      if(!b||cost<b.cost)b={p:p,tr:tr,st:st,en:en,dd:dd,cost:cost};
+    });
+    return b;
+  }
+  function left(){return SIGHTS.some(function(p){return !p.trip&&!uS[p.id]&&!closed(p)})}
+  function due(ce){
+    if(!did.b&&(t>=480||(t>=420&&ce>585)))return "b";
+    if(!did.l&&(t>=750||(t>=690&&ce>855)))return "l";
+    if(!did.d&&(t>=1140||(t>=1095&&ce>1170)))return "d";
+    if(o.fo&&!did.s2&&o.pace!=="r"&&t>=630&&t<720)return "s2";
+    if(o.fo&&!did.s1&&t>=960)return "s1";
+    return null;
+  }
+  function addMeal(k){
+    var key=k.charAt(0)==="s"?"s":k;
+    var ff=pickFood(key,cur?PM[cur].a:"",o,rnd,uF),s={k:"m",kind:key,fid:ff.id,dur:MEALMIN[key],hop:10},st=t+10;
+    if(key==="d"&&st<1140){s.want=1140;st=1140}
+    D.stops.push(s);t=st+s.dur;did[k]=true;
+  }
+  for(var g=0;g<60;g++){
+    var c=cnt<o.maxS?(best()||(t>=420?best(150):null)):null,dk=due(c?c.en:t);
+    if(dk){addMeal(dk);continue}
+    if(c){
+      var s={k:"s",id:c.p.id,dur:c.dd};
+      if(c.st>t+c.tr)s.want=c.st;
+      D.stops.push(s);uS[c.p.id]=1;cur=c.p.id;t=c.en;cnt++;continue;
+    }
+    if(cnt<o.maxS&&free<2&&t<900&&left()){D.stops.push({k:"f",dur:45,name:"Rest & free time"});t+=45;free++;continue}
+    if(!did.l&&t>=660&&t<870){addMeal("l");continue}
+    if(!rest&&o.pace!=="p"&&t<1050&&!did.d){
+      var r=Math.min(o.pace==="r"?90:60,1050-t);
+      if(r>=30){D.stops.push({k:"f",dur:r,name:"Relaxation or local exploration"});t+=r}
+      rest=true;continue;
+    }
+    if(!did.d)addMeal("d");
+    break;
+  }
+  return D;
+}
+function tripDay(o,p,rnd,uF){
+  var D={start:Math.max(o.start,450),stops:[],tripDay:true,note:"Day trip: travel times are rough estimates and transport options vary. Confirm how you will get there and back before planning around it."};
+  if(D.start<570)D.stops.push({k:"m",kind:"b",fid:pickFood("b","",o,rnd,uF).id,dur:45,hop:10});
+  D.stops.push({k:"s",id:p.id,dur:p.d});
+  D.stops.push({k:"m",kind:"l",gen:true,name:"Lunch at a local eatery",a:"Near "+p.n,dur:60,hop:10,about:"Choose a busy, clean local eatery. We have no verified restaurant to name here."});
+  D.stops.push({k:"m",kind:"d",fid:pickFood("d","",o,rnd,uF).id,dur:60,hop:p.trip,want:1140});
+  return D;
+}
+function reflowDay(D){
+  var t=D.start,prev=null;
+  D.stops.forEach(function(s){
+    var tr=0;
+    if(s.k==="s")tr=prev?tt(prev,s.id):(PM[s.id].trip||0);
+    else if(s.k==="m")tr=s.hop==null?10:s.hop;
+    var st=t+tr;
+    if(s.want!=null&&s.want>st)st=s.want;
+    s.tr=tr;s.start=st;s.end=st+s.dur;t=s.end;
+    if(s.k==="s")prev=s.id;
+  });
+}
+function build(o,seed){
+  var rnd=mulberry(seed),uS={},uF={},days=[],trip=null;
+  function want(p){return p.t.filter(function(x){return o.ints.indexOf(x)>-1}).length}
+  if(o.days>=3){
+    trip=SIGHTS.filter(function(p){return p.trip&&want(p)>0}).sort(function(a,b){return want(b)-want(a)||b.pop-a.pop})[0]||null;
+  }
+  for(var d=0;d<o.days;d++){
+    if(trip&&d===o.days-1){uS[trip.id]=1;days.push(tripDay(o,trip,rnd,uF))}
+    else days.push(oneDay(d,o,rnd,uS,uF));
+  }
+  days.forEach(reflowDay);
+  return {days:days};
+}
+
+/* ================= STATE ================= */
+var S={o:null,trip:null,seed:1,day:0,mapMode:"day"};
+function sightsOf(di){return S.trip.days[di].stops.filter(function(s){return s.k==="s"}).map(function(s){return PM[s.id]})}
+function usedIds(){var u={};S.trip.days.forEach(function(D){D.stops.forEach(function(s){if(s.k==="s")u[s.id]=1})});return u}
+function warnsOf(s,di){
+  if(s.k!=="s")return [];
+  var p=PM[s.id],w=[],dt=dayDate(S.o,di);
+  if(s.start<p.o)w.push("Starts before its typical opening time ("+tm(p.o)+").");
+  if(s.end>p.c)w.push("Runs past its typical closing time ("+tm(p.c)+").");
+  if(dt&&p.x.indexOf(dt.getDay())>-1)w.push("Usually closed on "+DN[dt.getDay()]+"s. Pick another day or place.");
+  else if(!dt&&p.x.length)w.push("Usually closed on "+p.x.map(function(d){return DN[d]+"s"}).join(", ")+". Add your trip date to plan around this.");
+  return w;
+}
+
+/* ================= IMAGES (no photo.js) =================
+   1) your own files in CONFIG.localImages  2) the matching Wikipedia/Wikimedia Commons lead photo  3) a themed placeholder.
+   Photos are checked (must be near Prayagraj, not a map/logo) and shown as CSS backgrounds only after they load, so no broken-image icons. */
+var IMGP={};
+function okSummary(j,isFood){
+  if(!j||j.type==="disambiguation")return null;
+  var th=j.thumbnail&&j.thumbnail.source;
+  if(!th||!/^https:\/\//.test(th)||/\.svg|map|logo|locator|flag|symbol|icon/i.test(th))return null;
+  if(!isFood){
+    if(j.coordinates){if(hav([j.coordinates.lat,j.coordinates.lon],[25.43,81.85])>80)return null}
+    else if(!/Prayagraj|Allahabad|Uttar Pradesh|Kaushambi|Sangam|Ganga/i.test(j.extract||""))return null;
+  }
+  return {u:th,page:j.content_urls&&j.content_urls.desktop&&j.content_urls.desktop.page||""};
+}
+function getImg(p,isFood){
+  if(CONFIG.localImages[p.id])return Promise.resolve({u:CONFIG.localImages[p.id]});
+  if(IMGP[p.id])return IMGP[p.id];
+  var key="ptimg2:"+p.id,c=null;
+  try{c=JSON.parse(localStorage.getItem(key)||"null")}catch(e){}
+  if(c&&c.u)return (IMGP[p.id]=Promise.resolve(c));
+  try{if(sessionStorage.getItem(key+":x"))return (IMGP[p.id]=Promise.resolve(null))}catch(e){}
+  function tryN(i){
+    if(i>=p.w.length)return Promise.resolve(null);
+    return fetchJSON(CONFIG.wikiBase+encodeURIComponent(p.w[i]),7000).then(function(j){return okSummary(j,isFood)||tryN(i+1)},function(){return tryN(i+1)});
+  }
+  return (IMGP[p.id]=tryN(0).then(function(r){
+    try{if(r)localStorage.setItem(key,JSON.stringify(r));else sessionStorage.setItem(key+":x","1")}catch(e){}
+    return r;
+  }));
+}
+function credit(id,page){
+  $$('[data-cr="'+id+'"]').forEach(function(el){el.innerHTML='Photo: <a href="'+esc(page)+'" target="_blank" rel="noopener">Wikipedia / Wikimedia Commons</a>'});
+}
+function loadPic(el){
+  var k=el.dataset.k.split(":"),isF=k[0]==="f",p=isF?FM[k[1]]:PM[k[1]];
+  if(!p)return;
+  getImg(p,isF).then(function(r){
+    if(!r||!/^(https:\/\/|img\/|\.\/|\/)/.test(r.u))return;
+    var im=new Image();
+    im.onload=function(){el.style.backgroundImage='url("'+r.u.replace(/["\\]/g,"")+'")';el.classList.add("ok");if(r.page)credit(p.id,r.page)};
+    im.onerror=function(){};
+    im.src=r.u;
+  });
+}
+var IO=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){IO.unobserve(e.target);loadPic(e.target)}})},{rootMargin:"250px"}):null;
+function hydrate(root){$$(".pic[data-k]",root).forEach(function(el){if(el.dataset.h)return;el.dataset.h="1";if(IO)IO.observe(el);else loadPic(el)})}
+function pic(key,emoji,alt){return '<div class="pic" data-k="'+esc(key)+'" role="img" aria-label="'+esc(alt)+'"><span aria-hidden="true">'+emoji+'</span></div>'}
+function picStatic(emoji){return '<div class="pic" aria-hidden="true"><span>'+emoji+'</span></div>'}
+
+/* ================= RENDER ================= */
+function fmtDate(d){return d.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"})}
+function prevSightName(D,i){for(var k=i-1;k>=0;k--)if(D.stops[k].k==="s")return PM[D.stops[k].id].n;return null}
+function stopHTML(D,i,di){
+  var s=D.stops[i],h="",tr=s.tr;
+  var p=s.k==="s"?PM[s.id]:null,f=s.k==="m"&&s.fid?FM[s.fid]:null;
+  if(s.k==="s"&&tr>0){
+    var pv=prevSightName(D,i);
+    h+='<div class="hop">🚗 About '+fd(tr)+' from '+esc(pv||"Prayagraj city")+' <span class="tag">approx.</span></div>';
+  }else if(s.k==="m"&&tr>0){
+    h+='<div class="hop">'+(s.hop>=60?'🚗 About '+fd(tr)+' back to the city':'🚶 About '+fd(tr)+' to the eatery')+' <span class="tag">approx.</span></div>';
+  }
+  var cls=s.k==="m"?"meal":s.k==="f"?"free":"",name,tag="",meta="",about="",img,det="";
+  if(s.k==="s"){
+    name=p.n;tag='<span class="tag">'+esc(p.t.slice(0,2).map(function(x){return TL[x]}).join(" · "))+'</span>';
+    meta="📍 "+esc(p.a)+" · ⏱ "+fd(s.dur)+" · 🕘 Typically "+tm(p.o)+" to "+tm(p.c)+' <span class="tag">hours unverified</span>';
+    about=p.about;img=pic("p:"+p.id,"📍",p.n);
+    var ll=p.ll?'Approximate location: '+p.ll[0].toFixed(4)+', '+p.ll[1].toFixed(4)+' (not surveyed). <a href="https://www.openstreetmap.org/?mlat='+p.ll[0]+'&mlon='+p.ll[1]+'#map=16/'+p.ll[0]+'/'+p.ll[1]+'" target="_blank" rel="noopener">Open in OpenStreetMap</a>':'Not plotted on the map (day trip outside the city).';
+    det=ll+'<br>Opening hours above are typical, not verified. Special events and security rules can change them.'+(p.x.length?'<br>Usually closed on '+p.x.map(function(d){return DN[d]+"s"}).join(", ")+'.':'')+'<br><span data-cr="'+p.id+'"></span>';
+  }else if(s.k==="m"){
+    var L={b:"Breakfast",l:"Lunch",d:"Dinner",s:"Snack"}[s.kind];
+    name=f?f.n:s.name;tag='<span class="tag">'+L+(f&&f.nv?" · non-veg":"")+'</span>';
+    meta="📍 "+esc(f?f.a:s.a)+" · ⏱ "+fd(s.dur)+' <span class="tag">timing approx.</span>';
+    about=f?f.about:s.about;img=f?pic("f:"+f.id,"🍽️",f.n):picStatic("🍽️");
+    det=(f?'Exact shop and opening hours are not verified. Ask locally for the best-known stall.<br>Food photos are representative of the dish.<br><span data-cr="'+f.id+'"></span>':'Specific restaurant not verified.');
+  }else{
+    name=s.name;meta="⏱ "+fd(s.dur);about="Flexible time for a stroll, rest or extra photos. Edit or remove it if you prefer.";img=picStatic("☕");
+  }
+  var ws=warnsOf(s,di).map(function(w){return '<div class="w">⚠ '+esc(w)+'</div>'}).join("");
+  var opts=[15,20,30,45,60,75,90,120,150,180,240,300];if(opts.indexOf(s.dur)<0){opts.push(s.dur);opts.sort(function(a,b){return a-b})}
+  var ed='<div class="ed"><label class="opt" style="margin:0" for="tm'+i+'">Start</label><input id="tm'+i+'" type="time" step="300" data-a="time" data-i="'+i+'" value="'+t24(s.start)+'" aria-label="Start time">'+
+    '<select data-a="dur" data-i="'+i+'" aria-label="Duration">'+opts.map(function(m){return '<option value="'+m+'"'+(m===s.dur?" selected":"")+'>'+fd(m)+'</option>'}).join("")+'</select>'+
+    '<button data-act="up" data-i="'+i+'" aria-label="Move earlier"'+(i===0?" disabled":"")+'>↑</button><button data-act="dn" data-i="'+i+'" aria-label="Move later"'+(i===D.stops.length-1?" disabled":"")+'>↓</button>'+
+    '<button data-act="rm" data-i="'+i+'">✕ Remove</button>'+(det?'<button data-act="det" data-i="'+i+'">Details</button>':'')+'</div>'+(det?'<div class="det hide">'+det+'</div>':'');
+  return h+'<div class="stop '+cls+'"><div class="t">'+tm(s.start)+'<span>to '+tm(s.end)+'</span></div><div class="c"><h4>'+esc(name)+tag+'</h4><div class="m">'+meta+'</div><p>'+esc(about)+'</p>'+ws+ed+'</div>'+img+'</div>';
+}
+function renderSum(){
+  var o=S.o,km=CITY[o.city],h='<h2>Your plan for '+o.ppl+(o.ppl>1?" people":" person")+', '+o.days+(o.days>1?" days":" day")+'</h2>';
+  h+='<p class="mu">From '+esc(o.city)+' · starts '+tm(o.start)+' · '+PACE[o.pace]+' pace · '+(o.veg?"Vegetarian":"Veg &amp; non-veg")+(o.date?' · from '+esc(fmtDate(o.date)):"")+'</p>';
+  if(km>0)h+='<div class="note"><b>Getting here:</b> roughly '+km+' km by road from '+esc(o.city)+' (approximate, unverified). '+(km>400?'This is a long journey, so consider arriving the evening before so Day 1 can start on time. ':'')+'Please check train, bus or flight timings separately.</div>';
+  h+='<div class="note"><b>How to read this:</b> opening hours are typical and unverified. Travel times are '+(TM.src==="live"?"estimated from road routing and rounded":"rough straight-line estimates, because the routing service could not be reached")+'. Confirm locally before you go.'+(o.date?"":' Add a trip date to avoid weekly closing days.')+'</div>';
+  h+='<div class="chips tabs" role="tablist">'+S.trip.days.map(function(_,i){return '<button class="chip'+(i===S.day?" on":"")+'" data-act="day" data-i="'+i+'" role="tab" aria-selected="'+(i===S.day)+'">Day '+(i+1)+'</button>'}).join("")+'</div>';
+  h+='<div class="acts"><button class="btn g" style="margin-left:0" data-act="edit">Edit answers</button><button class="btn g" style="margin-left:0" data-act="regen">↻ Regenerate</button><button class="btn g" style="margin-left:0" data-act="print">Print</button><button class="btn" data-act="dl">Download</button></div>';
+  $("#sum").innerHTML=h;
+}
+function renderDay(){
+  var D=S.trip.days[S.day],dt=dayDate(S.o,S.day),h='<h2>Day '+(S.day+1)+(dt?' <span class="mu">'+esc(fmtDate(dt))+'</span>':"")+'</h2>';
+  if(D.note)h+='<div class="note">'+esc(D.note)+'</div>';
+  if(!D.stops.length)h+='<p class="mu">No stops left on this day. Add an attraction below.</p>';
+  h+='<div class="tl">'+D.stops.map(function(_,i){return stopHTML(D,i,S.day)}).join("")+'</div>';
+  var u=usedIds(),rest=SIGHTS.filter(function(p){return !u[p.id]});
+  h+='<div class="add">'+(rest.length?'<select id="addSel" aria-label="Add an attraction">'+rest.map(function(p){return '<option value="'+p.id+'">'+esc(p.n)+' ('+esc(p.a)+')</option>'}).join("")+'</select><button class="btn g" style="margin:0;padding:10px 18px;font-size:14px" data-act="add">+ Add to this day</button>':'<span class="mu">Every attraction we know is already in your plan.</span>')+'</div>';
+  var left=SIGHTS.filter(function(p){return !u[p.id]&&!p.trip}).length;
+  if(!left&&S.day===S.trip.days.length-1)h+='<div class="note">All suitable places for your interests and pace are already in the plan, so later days may look lighter.</div>';
+  $("#dayc").innerHTML=h;hydrate($("#dayc"));
+}
+function renderAll(){renderSum();renderDay();drawMap()}
+
+/* ================= MAP ================= */
+var M={map:null,layer:null,tok:0},COLORS=["#ea580c","#fbbf24","#fb923c","#c2410c","#fde68a","#f97316","#92400e"];
+function drawMap(){
+  var box=$("#map"),days=S.mapMode==="all"?S.trip.days.map(function(_,i){return i}):[S.day],pts=[];
+  $$("#mapmode .chip").forEach(function(c){c.classList.toggle("on",c.dataset.v===S.mapMode)});
+  days.forEach(function(di){sightsOf(di).forEach(function(p){if(p.ll)pts.push(p)})});
+  if(!window.L){
+    box.innerHTML='<div class="mapfb">The interactive map could not load. Open each stop in OpenStreetMap:<br>'+pts.map(function(p){return '<a href="https://www.openstreetmap.org/?mlat='+p.ll[0]+'&mlon='+p.ll[1]+'#map=16/'+p.ll[0]+'/'+p.ll[1]+'" target="_blank" rel="noopener">'+esc(p.n)+'</a>'}).join(" · ")+'</div>';
+    $("#mapnote").textContent="";return;
+  }
+  if(!M.map){
+    M.map=L.map("map",{scrollWheelZoom:false}).setView([25.44,81.85],12);
+    L.tileLayer(CONFIG.tileUrl,{maxZoom:19,attribution:CONFIG.tileAttr}).addTo(M.map);
+    M.layer=L.layerGroup().addTo(M.map);
+  }
+  var tok=++M.tok,bounds=[];
+  M.layer.clearLayers();
+  days.forEach(function(di){
+    var col=COLORS[di%COLORS.length],seq=sightsOf(di).filter(function(p){return p.ll}),lat=seq.map(function(p){return p.ll});
+    seq.forEach(function(p,i){
+      var ic=L.divIcon({className:"",html:'<div class="mk" style="background:'+(col==="#fbbf24"||col==="#fde68a"?"#7c2d12":col)+'">'+(i+1)+'</div>',iconSize:[26,26],iconAnchor:[13,13]});
+      L.marker(p.ll,{icon:ic,title:p.n}).addTo(M.layer).bindPopup('<b>'+esc(p.n)+'</b><br>'+(S.mapMode==="all"?'Day '+(di+1)+' · stop '+(i+1)+'<br>':'Stop '+(i+1)+'<br>')+esc(p.a)+'<br><span style="color:#b9a79b">Approximate location</span>');
+      bounds.push(p.ll);
+    });
+    if(seq.length>1){
+      var line=L.polyline(lat,{color:col,weight:4,opacity:.85,dashArray:"6 8"}).addTo(M.layer);
+      var co=lat.map(function(c){return c[1]+","+c[0]}).join(";");
+      fetchJSON(CONFIG.routeBase+"/route/v1/driving/"+co+"?overview=full&geometries=geojson",8000).then(function(j){
+        if(tok!==M.tok)return;
+        var g=j&&j.code==="Ok"&&j.routes&&j.routes[0]&&j.routes[0].geometry&&j.routes[0].geometry.coordinates;
+        if(!Array.isArray(g)||g.length<2)return;
+        line.setLatLngs(g.map(function(c){return [c[1],c[0]]}));line.setStyle({dashArray:null});
+      }).catch(function(){});
+    }
+  });
+  if(bounds.length)M.map.fitBounds(bounds,{padding:[30,30],maxZoom:15});
+  setTimeout(function(){if(M.map)M.map.invalidateSize()},50);
+  var trips=days.some(function(di){return S.trip.days[di].stops.some(function(s){return s.k==="s"&&!PM[s.id].ll})});
+  $("#mapnote").textContent="Numbers show the visiting order. Solid lines follow roads; dashed lines are straight-line links, used until or unless the routing service responds. Marker positions are approximate."+(trips?" Day-trip destinations outside the city are not plotted.":"")+(pts.length?"":" No plotted stops on this day.");
+}
+
+/* ================= EDITING ================= */
+function mutate(fn){var D=S.trip.days[S.day];fn(D);reflowDay(D);renderAll()}
+function act(a){
+  var i=+a.dataset.i,D=S.trip&&S.trip.days[S.day];
+  switch(a.dataset.act){
+    case "day":S.day=i;renderAll();break;
+    case "map":S.mapMode=a.dataset.v;drawMap();break;
+    case "rm":mutate(function(D){D.stops.splice(i,1)});break;
+    case "up":if(i>0)mutate(function(D){var x=D.stops[i];D.stops[i]=D.stops[i-1];D.stops[i-1]=x;delete D.stops[i].want;delete D.stops[i-1].want});break;
+    case "dn":if(i<D.stops.length-1)mutate(function(D){var x=D.stops[i];D.stops[i]=D.stops[i+1];D.stops[i+1]=x;delete D.stops[i].want;delete D.stops[i+1].want});break;
+    case "det":var d=a.closest(".c").querySelector(".det");if(d)d.classList.toggle("hide");break;
+    case "add":
+      var sel=$("#addSel");if(!sel||!PM[sel.value])break;
+      var ns={k:"s",id:sel.value,dur:PM[sel.value].d};
+      mutate(function(D){
+        var at=D.stops.length;
+        for(var k=D.stops.length-1;k>=0;k--){if(D.stops[k].k==="m"&&D.stops[k].kind==="d"){at=k;break}}
+        D.stops.splice(at,0,ns);
+      });break;
+    case "regen":S.seed++;S.trip=build(S.o,S.seed);S.day=Math.min(S.day,S.trip.days.length-1);renderAll();break;
+    case "edit":$("#out").classList.add("hide");$("#form").classList.remove("hide");step(2);$("#form").scrollIntoView();break;
+    case "print":printAll();break;
+    case "dl":download();break;
+  }
+}
+function editField(t){
+  var i=+t.dataset.i;
+  if(t.dataset.a==="time"){
+    if(!/^\d{2}:\d{2}$/.test(t.value))return;
+    mutate(function(D){D.stops[i].want=hm(t.value)});
+  }else if(t.dataset.a==="dur"){
+    var v=+t.value;if(!(v>=5&&v<=600))return;
+    mutate(function(D){D.stops[i].dur=v});
+  }
+}
+
+/* ================= PRINT & DOWNLOAD ================= */
+function lineFor(s){
+  var n=s.k==="s"?PM[s.id].n:s.k==="m"?(s.fid?FM[s.fid].n:s.name):s.name,L={b:"Breakfast",l:"Lunch",d:"Dinner",s:"Snack"};
+  var extra=s.k==="m"?" ("+L[s.kind]+")":"",a=s.k==="s"?PM[s.id].a:s.k==="m"?(s.fid?FM[s.fid].a:s.a):"";
+  return {time:tm(s.start)+" to "+tm(s.end),name:n+extra,area:a,tr:s.tr,k:s.k};
+}
+function download(){
+  var o=S.o,L=["PRAYAGRAJ TRIP PLAN",o.ppl+(o.ppl>1?" people":" person")+" · "+o.days+(o.days>1?" days":" day")+" · from "+o.city+" · "+PACE[o.pace]+" pace · "+(o.veg?"Vegetarian":"Veg & non-veg"),"Opening hours are typical and unverified; travel times are approximate. Please confirm locally.",""];
+  S.trip.days.forEach(function(D,i){
+    var dt=dayDate(o,i);L.push("DAY "+(i+1)+(dt?" ("+fmtDate(dt)+")":""));
+    D.stops.forEach(function(s,k){
+      var l=lineFor(s);
+      if(s.tr>0&&s.k!=="f")L.push("    ~"+fd(s.tr)+" travel (approx.)");
+      L.push("  "+l.time+"  "+l.name+(l.area?" — "+l.area:"")+(s.k==="s"?" ["+fd(s.dur)+"]":""));
+    });
+    L.push("");
+  });
+  var blob=new Blob([L.join("\n")],{type:"text/plain;charset=utf-8"}),a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download="prayagraj-trip-plan.txt";document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
+}
+function printAll(){
+  var o=S.o,h='<h1>Prayagraj Trip Plan</h1><small>'+o.ppl+(o.ppl>1?" people":" person")+' · '+o.days+(o.days>1?" days":" day")+' · from '+esc(o.city)+' · '+PACE[o.pace]+' pace. Opening hours are typical and unverified; travel times are approximate.</small>';
+  S.trip.days.forEach(function(D,i){
+    var dt=dayDate(o,i);h+='<h2>Day '+(i+1)+(dt?' · '+esc(fmtDate(dt)):'')+'</h2>';
+    D.stops.forEach(function(s){
+      var l=lineFor(s);
+      h+='<div class="pr"><b class="t">'+esc(l.time)+'</b><div>'+esc(l.name)+(l.area?' <small>— '+esc(l.area)+'</small>':'')+(s.k==="s"?' <small>('+fd(s.dur)+')</small>':'')+(s.tr>0&&s.k!=="f"?'<br><small>About '+fd(s.tr)+' travel (approx.)</small>':'')+'</div></div>';
+    });
+  });
+  $("#printArea").innerHTML=h;document.body.classList.add("printing");
+  var done=function(){document.body.classList.remove("printing");$("#printArea").innerHTML="";window.removeEventListener("afterprint",done)};
+  window.addEventListener("afterprint",done);
+  setTimeout(function(){window.print();setTimeout(function(){if(document.body.classList.contains("printing"))done()},1500)},50);
+}
+
+/* ================= FORM ================= */
+function step(n){$("#s1").classList.toggle("hide",n!==1);$("#s2").classList.toggle("hide",n!==2);$("#pg").style.width=(n*50)+"%"}
+step(1);
+function sel(id){return $$("#"+id+" .chip.on").map(function(x){return x.dataset.v})}
+function check1(){
+  var e=[],ppl=parseInt($("#ppl").value,10),days=parseInt($("#days").value,10),st=$("#st").value,ds=$("#dt").value,date=null;
+  if(!(ppl>=1&&ppl<=50))e.push("Enter a group size between 1 and 50.");
+  if(!(days>=1&&days<=5))e.push("Choose between 1 and 5 days.");
+  if(!/^\d{2}:\d{2}$/.test(st))e.push("Choose a starting time.");
+  else{var m=hm(st);if(m<270||m>720)e.push("Please choose a start time between 4:30 AM and 12:00 PM.")}
+  if(ds){var a=ds.split("-");date=new Date(+a[0],+a[1]-1,+a[2]);if(isNaN(date.getTime())){e.push("That date does not look valid.");date=null}}
+  return {e:e,ppl:ppl,days:days,start:/^\d{2}:\d{2}$/.test(st)?hm(st):360,date:date,city:$("#from").value};
+}
+function readForm(){
+  var r=check1(),e=r.e.slice(),ints=sel("int"),pace=sel("pace")[0]||"b",diet=sel("diet")[0]||"both";
+  if(!ints.length)e.push("Pick at least one interest.");
+  var fo=ints.indexOf("fo")>-1,only=ints.length===1&&fo,base={r:4,b:5,p:7}[pace];
+  return {err:e,o:{ppl:r.ppl,days:r.days,city:r.city,start:r.start,date:r.date,ints:ints,fo:fo,pace:pace,veg:diet==="veg",maxS:only?Math.max(2,base-1):base}};
+}
+document.addEventListener("click",function(e){
+  var a=e.target.closest("[data-act]");
+  if(a){act(a);return}
+  var c=e.target.closest(".chip");
+  if(c){
+    var g=c.parentNode,multi=g.id==="int";
+    if(multi)c.classList.toggle("on");else{$$(".chip",g).forEach(function(x){x.classList.remove("on")});c.classList.add("on")}
+    if(g.id==="flt")list(c.dataset.v);
+  }
+  var b=e.target.closest("[data-go]");
+  if(b){
+    var n=+b.dataset.go;
+    if(n===2){var r=check1();$("#err1").textContent=r.e.join(" ");if(r.e.length)return}
+    step(n);$("#form").scrollIntoView();
+  }
+});
+document.addEventListener("change",function(e){if(e.target.dataset&&e.target.dataset.a)editField(e.target)});
+$("#mk").onclick=function(){
+  var r=readForm();$("#err2").textContent=r.err.join(" ");
+  if(r.err.length)return;
+  var btn=this;btn.disabled=true;$("#busy").classList.remove("hide");
+  loadMatrix().then(function(){
+    S.o=r.o;S.seed=1;S.trip=build(S.o,S.seed);S.day=0;S.mapMode="day";
+    $("#out").classList.remove("hide");$("#form").classList.add("hide");
+    renderAll();$("#out").scrollIntoView();
+  }).catch(function(){$("#err2").textContent="Something went wrong while building the plan. Please try again."}).then(function(){btn.disabled=false;$("#busy").classList.add("hide")});
+};
+
+/* ================= ALL PLACES ================= */
 function list(k){
   var a=[];
-  if(k!="f")S.forEach(function(x){a.push([x[0],"📍",x[1]+" · "+(x[3]?inr(x[3]):"Free"),x[6]])});
-  if(k!="s")F.forEach(function(x){a.push([x[0],"🍽️",x[1]+" · "+inr(x[2]),x[5]])});
-  $("#list").innerHTML=a.map(function(p){return '<div class="stop"><div class="c"><h4>'+p[0]+'</h4><div class="m">'+p[2]+'</div><p>'+p[3]+'</p></div>'+ph(p[0],p[1])+'</div>'}).join("");
+  if(k!=="f")SIGHTS.forEach(function(x){a.push({key:"p:"+x.id,e:"📍",n:x.n,m:x.a+" · about "+fd(x.d),t:x.about})});
+  if(k!=="s")FOOD.forEach(function(x){a.push({key:"f:"+x.id,e:"🍽️",n:x.n,m:x.a,t:x.about})});
+  $("#list").innerHTML=a.map(function(p){return '<div class="stop"><div class="c"><h4>'+esc(p.n)+'</h4><div class="m">'+esc(p.m)+'</div><p>'+esc(p.t)+'</p></div>'+pic(p.key,p.e,p.n)+'</div>'}).join("");
+  hydrate($("#list"));
 }
-$("#cnt").textContent=(S.length+F.length)+" places: "+S.length+" sights and "+F.length+" food spots.";list("a");
+$("#cnt").textContent=(SIGHTS.length+FOOD.length)+" places: "+SIGHTS.length+" sights and "+FOOD.length+" food spots.";list("a");
+
+if(window.__PT_TEST)window.__PT_TEST.api={build:build,reflowDay:reflowDay,SIGHTS:SIGHTS,FOOD:FOOD,PM:PM,FM:FM,TM:TM,tt:tt,tm:tm,okSummary:okSummary,S:S,renderAll:renderAll,readForm:readForm,warnsOf:warnsOf};
+})();
 </script>
 </body>
 </html>
