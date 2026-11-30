@@ -5,126 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prayagraj Tourism | Explore Prayagraj</title>
 <script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<style>
-:root{
-  --saffron:#E8871E; --amber:#F5B642; --terracotta:#B4491F; --rust:#8A3412;
-  --cream:#FBF3E4; --sand:#F3E3C7; --brown:#2B1408; --brown-2:#4A2410; --ink:#3A2415;
-}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{font-family:Poppins,sans-serif;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.7}
-h1,h2,h3,.logo{font-family:'Cormorant Garamond','Playfair Display',serif;letter-spacing:-.01em}
-h2{font-weight:700}
-.tabs{scrollbar-width:none;-webkit-overflow-scrolling:touch}.tabs::-webkit-scrollbar{display:none}
-a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:999px}
-
-/* NAVBAR */
-header{background:rgba(43,20,8,.88)!important;border-bottom:1px solid rgba(245,182,66,.18);transition:background .3s,box-shadow .3s}
-header.scrolled{background:rgba(43,20,8,.97)!important;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
-header .logo{color:#FCE7BD;font-size:1.7rem;line-height:1.1;transition:color .25s}
-header .logo:hover{color:var(--amber)}
-.tabs a{position:relative;color:#F6DDB0;transition:color .25s,background .25s}
-.tabs a:hover{color:#fff}
-.tabs a.bg-white\/15{background:linear-gradient(135deg,var(--saffron),var(--terracotta))!important;color:#fff!important;box-shadow:0 4px 14px -4px rgba(232,135,30,.7)}
-
-/* HERO */
-#hero{background-size:cover;background-position:center;min-height:92vh}
-#hero::before{content:"";position:absolute;inset:0;background:
-  radial-gradient(60% 50% at 50% 38%,rgba(232,135,30,.28),transparent 70%),
-  repeating-conic-gradient(from 0deg at 50% 100%,rgba(255,255,255,.035) 0 3deg,transparent 3deg 9deg);mix-blend-mode:soft-light}
-#hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:90px;background:linear-gradient(to top,var(--cream),transparent)}
-#hero h1{font-size:clamp(3.2rem,10vw,7rem);line-height:.98;font-weight:700;text-shadow:0 6px 40px rgba(0,0,0,.45)}
-#hero p.uppercase{display:inline-block;padding:.35rem 1.1rem;border:1px solid rgba(245,182,66,.55);border-radius:999px;background:rgba(43,20,8,.35);backdrop-filter:blur(6px);font-size:.75rem;letter-spacing:.3em}
-#hero .max-w-3xl>p:not(.uppercase){max-width:36rem;margin-left:auto;margin-right:auto;font-size:1.1rem;line-height:1.8;color:#FFEFD3}
-#hero .max-w-3xl a{transition:transform .25s,box-shadow .25s,background .25s}
-#hero .max-w-3xl a:hover{transform:translateY(-3px)}
-#hero .bg-amber-500{background:linear-gradient(135deg,#FBC24E,var(--saffron))!important;color:var(--brown)!important;box-shadow:0 12px 30px -8px rgba(232,135,30,.8)}
-#hero .grid>div{border:1px solid rgba(255,255,255,.18);background:rgba(43,20,8,.35)!important;border-radius:1.1rem;transition:transform .3s,background .3s}
-#hero .grid>div:hover{transform:translateY(-4px);background:rgba(43,20,8,.55)!important}
-#hero .grid b{font-family:'Cormorant Garamond',serif;font-size:2rem;line-height:1.1}
-.rise{opacity:0;transform:translateY(22px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
-.rise.d1{animation-delay:.12s}.rise.d2{animation-delay:.26s}.rise.d3{animation-delay:.4s}.rise.d4{animation-delay:.54s}
-@keyframes rise{to{opacity:1;transform:none}}
-
-/* SECTION HEADINGS */
-.sec-head h2{font-size:clamp(2.2rem,5vw,3.4rem);color:var(--brown)!important;line-height:1.1}
-.sec-head p{color:#7A5538!important}
-.sec-head::after{content:"";display:block;width:90px;height:14px;margin:1rem auto 0;
-  background:radial-gradient(circle,var(--saffron) 3px,transparent 4px) center/14px 14px no-repeat,
-  linear-gradient(90deg,transparent,var(--saffron) 40%,var(--saffron) 60%,transparent) center/100% 1px no-repeat}
-
-/* CARDS */
-a.group{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
-a.group.relative{border-radius:1.75rem!important;box-shadow:0 18px 40px -18px rgba(74,36,16,.55)!important;isolation:isolate}
-a.group.relative:hover{transform:translateY(-8px);box-shadow:0 30px 50px -18px rgba(138,52,18,.6)!important}
-a.group.relative>div.bg-gradient-to-t{background:linear-gradient(to top,rgba(43,20,8,.92) 8%,rgba(43,20,8,.25) 55%,transparent)!important}
-a.group.relative .absolute.bottom-0{padding:1.6rem!important}
-a.group.relative h3{font-size:1.9rem;line-height:1.1}
-a.group.relative p{color:#FCE7BD}
-a.group.relative .absolute.bottom-0::before{content:"";display:block;width:34px;height:3px;border-radius:3px;background:var(--amber);margin-bottom:.7rem;transition:width .4s}
-a.group.relative:hover .absolute.bottom-0::before{width:64px}
-a.group.bg-white{border-radius:1.75rem!important;background:#fffaf0!important;border:1px solid rgba(180,73,31,.12);box-shadow:0 14px 34px -20px rgba(74,36,16,.5)!important}
-a.group.bg-white:hover{transform:translateY(-8px);box-shadow:0 28px 46px -20px rgba(138,52,18,.55)!important}
-a.group.bg-white .h-40{height:11rem!important;position:relative}
-a.group.bg-white .h-40::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(43,20,8,.35),transparent 60%);pointer-events:none}
-a.group.bg-white .p-4{padding:1.15rem 1.35rem 1.4rem!important}
-a.group.bg-white h3{font-size:1.6rem;color:var(--brown);line-height:1.2}
-a.group.bg-white p{color:#7A5538!important}
-a.group.bg-gradient-to-br{border-radius:1.75rem!important;background:linear-gradient(135deg,var(--terracotta),var(--saffron) 70%,var(--amber))!important;box-shadow:0 20px 40px -18px rgba(180,73,31,.7)!important;min-height:15rem}
-a.group.bg-gradient-to-br:hover{transform:translateY(-8px)}
-a.group.bg-gradient-to-br h3{font-size:1.8rem}
-.text-center>a.text-orange-700{color:var(--rust)!important;text-decoration-color:var(--saffron);text-underline-offset:6px;text-decoration-thickness:2px;transition:color .25s}
-.text-center>a.text-orange-700:hover{color:var(--terracotta)!important}
-
-/* KUMBH BANNER */
-#kumbhBanner{height:auto;min-height:26rem;background-size:cover;background-position:center;background-attachment:scroll;overflow:hidden}
-#kumbhBanner>.absolute{background:linear-gradient(180deg,rgba(43,20,8,.55),rgba(138,52,18,.45) 50%,rgba(43,20,8,.85))!important}
-#kumbhBanner::before{content:"";position:absolute;width:34rem;height:34rem;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;
-  border:1px solid rgba(245,182,66,.35);box-shadow:0 0 0 38px rgba(245,182,66,.06),0 0 0 80px rgba(245,182,66,.04);z-index:1;animation:glow 7s ease-in-out infinite}
-@keyframes glow{50%{box-shadow:0 0 0 52px rgba(245,182,66,.09),0 0 0 100px rgba(245,182,66,.05)}}
-#kumbhBanner .relative{z-index:2;padding:5rem 1rem}
-#kumbhBanner h2{font-size:clamp(2.8rem,8vw,5.2rem);line-height:1;text-shadow:0 6px 30px rgba(0,0,0,.5)}
-#kumbhBanner p{font-size:1.1rem;color:#FFEFD3}
-#kumbhBanner a{background:linear-gradient(135deg,#FBC24E,var(--saffron))!important;color:var(--brown)!important;box-shadow:0 12px 30px -8px rgba(232,135,30,.8);transition:transform .25s}
-#kumbhBanner a:hover{transform:translateY(-3px) scale(1.03)}
-
-/* MAP */
-.map-wrap{background:linear-gradient(135deg,var(--sand),#fffaf0);border:1px solid rgba(180,73,31,.18);border-radius:2rem;padding:1.25rem;box-shadow:0 24px 50px -26px rgba(74,36,16,.6)}
-.map-wrap h2{font-size:clamp(1.9rem,4vw,2.6rem);color:var(--brown)!important}
-#map{border-radius:1.4rem!important;box-shadow:inset 0 0 0 1px rgba(180,73,31,.2)!important}
-.leaflet-tile-pane{filter:sepia(.28) saturate(1.1) hue-rotate(-8deg)}
-#locate{background:linear-gradient(135deg,var(--terracotta),var(--saffron))!important;box-shadow:0 10px 24px -10px rgba(180,73,31,.8)!important;transition:transform .25s,box-shadow .25s}
-#locate:hover{transform:translateY(-2px)}
-.leaflet-popup-content-wrapper{border-radius:1rem;font-family:Poppins,sans-serif;background:#fffaf0;color:var(--ink)}
-.leaflet-popup-content a{color:var(--terracotta);font-weight:600}
-
-/* FOOTER */
-footer{background:linear-gradient(180deg,var(--brown-2),var(--brown))!important;position:relative;padding:0!important;text-align:left!important}
-footer::before{content:"";display:block;height:4px;background:linear-gradient(90deg,var(--terracotta),var(--amber),var(--saffron),var(--terracotta))}
-.foot-grid{max-width:72rem;margin:0 auto;padding:3.5rem 1.25rem 2rem;display:grid;gap:2rem;grid-template-columns:1fr}
-.foot-grid .links{display:flex;flex-wrap:wrap;gap:.5rem .5rem}
-.foot-grid .links a{padding:.3rem .9rem;border-radius:999px;border:1px solid rgba(245,182,66,.25);color:#F6DDB0;font-size:.85rem;transition:background .25s,color .25s}
-.foot-grid .links a:hover{background:var(--amber);color:var(--brown)}
-.foot-copy{border-top:1px solid rgba(245,182,66,.15);text-align:center;padding:1.4rem 1rem;color:#E9CDA0}
-footer .logo{font-size:2rem;color:var(--amber)!important}
-@media(min-width:768px){.foot-grid{grid-template-columns:1fr 1.3fr;align-items:center}.foot-grid .links{justify-content:flex-end}}
-
-@media(max-width:640px){
-  header .logo{font-size:1.45rem}
-  .map-wrap{padding:.8rem;border-radius:1.5rem}
-  #kumbhBanner::before{width:22rem;height:22rem}
-}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}html{scroll-behavior:auto}}
-</style>
+<style>body{font-family:Poppins,sans-serif}h1,h2,h3,.logo{font-family:'Playfair Display',serif}html{scroll-behavior:smooth}.tabs{scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}</style>
 </head>
-<body>
+<body class="bg-orange-50 text-gray-800">
 
-<header class="bg-orange-800/95 backdrop-blur text-white sticky top-0 z-[1100] shadow" id="siteHeader">
-  <nav class="max-w-6xl mx-auto px-4 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-2" aria-label="Main navigation">
+<header class="bg-orange-800/95 backdrop-blur text-white sticky top-0 z-[1100] shadow">
+  <nav class="max-w-6xl mx-auto px-4 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
     <a href="index.html" class="logo text-2xl font-bold shrink-0">🕉️ Prayagraj Tourism</a>
     <div class="tabs flex items-center gap-1 text-sm font-medium overflow-x-auto whitespace-nowrap pb-1 md:pb-0">
-      <a href="index.html" class="px-3 py-1.5 rounded-full bg-white/15 text-amber-300" aria-current="page">Home</a>
+      <a href="index.html" class="px-3 py-1.5 rounded-full bg-white/15 text-amber-300">Home</a>
       <a href="about.html" class="px-3 py-1.5 rounded-full hover:bg-white/15 transition">About</a>
       <a href="attractions.html" class="px-3 py-1.5 rounded-full hover:bg-white/15 transition">Attractions</a>
       <a href="kumbh.html" class="px-3 py-1.5 rounded-full hover:bg-white/15 transition">Kumbh Mela</a>
@@ -141,15 +32,15 @@ footer .logo{font-size:2rem;color:var(--amber)!important}
 <section id="hero" class="relative min-h-[88vh] flex items-center justify-center text-center text-white px-4 bg-cover bg-center"
   style="background-image:linear-gradient(#9a3412,#431407)">
   <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-black/70"></div>
-  <div class="relative max-w-3xl z-10 py-16">
-    <p class="uppercase tracking-[0.3em] text-amber-300 text-sm rise">Uttar Pradesh, India</p>
-    <h1 class="text-5xl md:text-7xl font-extrabold mt-5 leading-tight rise d1">Discover <span class="text-amber-400">Prayagraj</span></h1>
-    <p class="mt-6 text-lg md:text-xl text-orange-50 rise d2">Where three sacred rivers meet. Explore the Sangam, the Kumbh Mela, royal forts and legendary street food.</p>
-    <div class="mt-9 flex gap-3 justify-center flex-wrap rise d3">
+  <div class="relative max-w-3xl">
+    <p class="uppercase tracking-[0.3em] text-amber-300 text-sm">Uttar Pradesh, India</p>
+    <h1 class="text-5xl md:text-7xl font-extrabold mt-3 leading-tight">Discover <span class="text-amber-400">Prayagraj</span></h1>
+    <p class="mt-5 text-lg md:text-xl text-orange-50">Where three sacred rivers meet. Explore the Sangam, the Kumbh Mela, royal forts and legendary street food.</p>
+    <div class="mt-8 flex gap-3 justify-center flex-wrap">
       <a href="attractions.html" class="bg-amber-500 hover:bg-amber-400 text-black px-8 py-3 rounded-full font-semibold shadow-lg transition">Explore Places</a>
       <a href="plan-trip.html" class="bg-white/15 hover:bg-white/25 backdrop-blur border border-white/50 px-8 py-3 rounded-full font-semibold transition">Plan Your Trip</a>
     </div>
-    <div class="mt-12 grid grid-cols-3 gap-3 max-w-xl mx-auto text-sm rise d4">
+    <div class="mt-10 grid grid-cols-3 gap-3 max-w-xl mx-auto text-sm">
       <div class="bg-white/10 backdrop-blur rounded-xl py-3"><b class="text-2xl text-amber-300 block">3</b>Holy rivers</div>
       <div class="bg-white/10 backdrop-blur rounded-xl py-3"><b class="text-2xl text-amber-300 block">12 yrs</b>Between Kumbhs</div>
       <div class="bg-white/10 backdrop-blur rounded-xl py-3"><b class="text-2xl text-amber-300 block">Oct–Mar</b>Best season</div>
@@ -158,29 +49,29 @@ footer .logo{font-size:2rem;color:var(--amber)!important}
 </section>
 
 <!-- TOP PLACES -->
-<section class="max-w-6xl mx-auto px-4 py-20">
-  <div class="text-center sec-head">
+<section class="max-w-6xl mx-auto px-4 py-16">
+  <div class="text-center">
     <h2 class="text-4xl font-bold text-orange-900">Top Places to Visit</h2>
     <p class="text-gray-600 mt-2">Handpicked sights you shouldn't miss</p>
   </div>
-  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 mt-12">
-    <a href="attractions.html" class="group relative h-80 rounded-2xl overflow-hidden shadow-lg">
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
+    <a href="attractions.html" class="group relative h-72 rounded-2xl overflow-hidden shadow-lg">
       <img data-wiki="Triveni Sangam Prayagraj" data-local="images/sangam.jpg" alt="Triveni Sangam" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-700">
       <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
       <div class="absolute bottom-0 p-5 text-white"><h3 class="text-2xl font-bold">Triveni Sangam</h3><p class="text-sm">Ganga, Yamuna and Saraswati meet</p></div>
     </a>
-    <a href="attractions.html" class="group relative h-80 rounded-2xl overflow-hidden shadow-lg">
+    <a href="attractions.html" class="group relative h-72 rounded-2xl overflow-hidden shadow-lg">
       <img data-wiki="Allahabad Fort" data-local="images/fort.jpg" alt="Allahabad Fort" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-700">
       <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
       <div class="absolute bottom-0 p-5 text-white"><h3 class="text-2xl font-bold">Allahabad Fort</h3><p class="text-sm">Akbar's riverside fortress</p></div>
     </a>
-    <a href="attractions.html" class="group relative h-80 rounded-2xl overflow-hidden shadow-lg">
+    <a href="attractions.html" class="group relative h-72 rounded-2xl overflow-hidden shadow-lg">
       <img data-wiki="Anand Bhawan Allahabad" data-local="images/anand-bhawan.jpg" alt="Anand Bhawan" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-700">
       <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
       <div class="absolute bottom-0 p-5 text-white"><h3 class="text-2xl font-bold">Anand Bhawan</h3><p class="text-sm">Home of the Nehru family</p></div>
     </a>
   </div>
-  <div class="text-center mt-10"><a href="attractions.html" class="text-orange-700 font-semibold underline">See all attractions →</a></div>
+  <div class="text-center mt-8"><a href="attractions.html" class="text-orange-700 font-semibold underline">See all attractions →</a></div>
 </section>
 
 <!-- KUMBH BANNER -->
@@ -194,7 +85,7 @@ footer .logo{font-size:2rem;color:var(--amber)!important}
 </section>
 
 <!-- CATEGORIES -->
-<section class="max-w-6xl mx-auto px-4 py-20 grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+<section class="max-w-6xl mx-auto px-4 py-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
   <a href="food.html" class="group bg-white rounded-2xl shadow overflow-hidden hover:shadow-xl transition">
     <div class="h-40 overflow-hidden"><img data-wiki="Kachori" data-local="images/kachori.jpg" alt="Food" class="w-full h-full object-cover group-hover:scale-110 transition duration-500"></div>
     <div class="p-4"><h3 class="text-xl font-bold">🍛 Food</h3><p class="text-sm text-gray-600">Kachori, chaat, imarti</p></div>
@@ -225,34 +116,17 @@ footer .logo{font-size:2rem;color:var(--amber)!important}
 </section>
 
 <!-- MAP -->
-<section class="max-w-6xl mx-auto px-4 pb-20">
-  <div class="map-wrap">
-    <div class="flex flex-wrap items-center justify-between gap-3 mb-4 px-1">
-      <h2 class="text-3xl font-bold text-orange-900">Live Map of Prayagraj</h2>
-      <button id="locate" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-full text-sm shadow">📍 Show my live location</button>
-    </div>
-    <div id="map" class="h-[450px] rounded-2xl shadow-lg z-0"></div>
+<section class="max-w-6xl mx-auto px-4 pb-16">
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+    <h2 class="text-3xl font-bold text-orange-900">Live Map of Prayagraj</h2>
+    <button id="locate" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-full text-sm shadow">📍 Show my live location</button>
   </div>
+  <div id="map" class="h-[450px] rounded-2xl shadow-lg z-0"></div>
 </section>
 
 <footer class="bg-orange-950 text-orange-100 text-center py-8 text-sm">
-  <div class="foot-grid">
-    <div>
-      <p class="logo text-xl text-amber-300">Prayagraj Tourism</p>
-    </div>
-    <nav class="links" aria-label="Footer navigation">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="attractions.html">Attractions</a>
-      <a href="kumbh.html">Kumbh Mela</a>
-      <a href="food.html">Food</a>
-      <a href="stay.html">Stay</a>
-      <a href="bus%20stand.html">Bus Stand</a>
-      <a href="public%20toilets.html">Public Toilets</a>
-      <a href="plan-trip.html">Plan Trip</a>
-    </nav>
-  </div>
-  <p class="foot-copy">© 2026 Prayagraj Tourism. Map data © OpenStreetMap contributors. Photos via Wikipedia / Wikimedia Commons.</p>
+  <p class="logo text-xl text-amber-300">Prayagraj Tourism</p>
+  <p class="mt-2">© 2026 Prayagraj Tourism. Map data © OpenStreetMap contributors. Photos via Wikipedia / Wikimedia Commons.</p>
 </footer>
 
 <script src="photo-safe.js"></script>
@@ -263,4 +137,26 @@ wikiPhoto('Triveni Sangam Prayagraj').then(u=>{ if(u) document.getElementById('h
 wikiPhoto('Kumbh Mela').then(u=>{ if(u) document.getElementById('kumbhBanner').style.backgroundImage=`url('${u}')`; });
 
 const places=[
- {n:'Triveni Sangam',c:[25.4300,
+ {n:'Triveni Sangam',c:[25.4300,81.8870],d:'Meeting point of Ganga, Yamuna and Saraswati'},
+ {n:'Allahabad Fort',c:[25.4284,81.8750],d:'Mughal fort on the Sangam banks'},
+ {n:'Anand Bhawan',c:[25.4527,81.8497],d:'Nehru family home and museum'},
+ {n:'Khusro Bagh',c:[25.4440,81.8300],d:'Mughal-era garden and tombs'},
+ {n:'Chandrashekhar Azad Park',c:[25.4580,81.8500],d:'Large park and museum'},
+ {n:'Bade Hanuman Mandir',c:[25.4290,81.8800],d:'Reclining Hanuman temple'},
+ {n:'All Saints Cathedral',c:[25.4500,81.8340],d:'Historic Gothic church'}
+];
+const map=L.map('map').setView([25.4358,81.8463],12);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
+places.forEach(p=>L.marker(p.c).addTo(map).bindPopup(`<b>${p.n}</b><br>${p.d}<br><a target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=${p.c[0]},${p.c[1]}">Get directions</a>`));
+let me;
+document.getElementById('locate').onclick=()=>{
+ if(!navigator.geolocation)return alert('Location is not supported');
+ navigator.geolocation.watchPosition(pos=>{
+  const ll=[pos.coords.latitude,pos.coords.longitude];
+  if(!me){me=L.circleMarker(ll,{radius:9,color:'#fff',weight:3,fillColor:'#2563eb',fillOpacity:1}).addTo(map).bindPopup('You are here');map.setView(ll,14);}
+  else me.setLatLng(ll);
+ },()=>alert('Please allow location access'),{enableHighAccuracy:true});
+};
+</script>
+</body>
+</html>
